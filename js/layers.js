@@ -4,7 +4,7 @@
 const LAYERS = [
   {
     name: 'HTML', does: 'puts the words and buttons on the page', where: 'Lecture 6',
-    code: '<button>Linux</button>',
+    code: '<button>macOS</button>',
     note: "The font and the buttons are your browser's defaults, so they look slightly different in Chrome and Firefox",
   },
   {
@@ -14,12 +14,12 @@ const LAYERS = [
   },
   {
     name: 'JavaScript', does: 'makes it respond to you', where: 'Lectures 7 to 9',
-    code: "button.onclick = () => vote = 'Linux';",
+    code: "button.onclick = () => vote = 'macOS';",
     note: "You get one vote. Your vote doesn't update the count for your friend though",
   },
   {
     name: 'Python and SQL', does: 'let everyone share it', where: 'Lectures 2 to 5, 9 and 10',
-    code: "INSERT INTO votes VALUES ('Linux');",
+    code: "INSERT INTO votes VALUES ('macOS');",
     note: "Your friend can vote too now",
   },
 ];
