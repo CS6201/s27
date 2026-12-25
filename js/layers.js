@@ -14,12 +14,12 @@ const LAYERS = [
   },
   {
     name: 'JavaScript', does: 'makes it respond to you.', where: 'Lectures 7 to 9',
-    code: 'linux.onclick = () => votes.linux++;',
+    code: "linux.onclick = () => vote = 'Linux';",
     note: 'Go on, vote. For now, only you can see the count.',
   },
   {
     name: 'Python and SQL', does: 'let everyone share it.', where: 'Lectures 2 to 5, 9 and 10',
-    code: 'UPDATE votes SET linux = linux + 1;',
+    code: "INSERT INTO votes VALUES ('Linux');",
     note: 'Vote on either screen. In a real app, a server keeps one count for everyone.',
   },
 ];
@@ -32,7 +32,7 @@ const layer = (l, i) => `<li>
   <button type="button" data-step="${i}"><b>${l.name}</b> ${l.does}</button>
   <code>${escape(l.code)}</code><small>${l.where}</small></li>`;
 
-const screen = (label, step) => `<div class="screen"><p class="whose">${label}</p>
+const screen = (label, voter, step) => `<div class="screen" data-voter="${voter}"><p class="whose">${label}</p>
   <div class="poll ${step >= STYLED ? 'styled' : 'bare'}">
     <h3>Windows or Linux?</h3>
     <p>Pick a side.</p>
@@ -50,24 +50,28 @@ export const layersDemo = () => `<section class="layers">
   </div></section>`;
 
 export function mountLayers(root) {
-  const votes = CHOICES.map(() => 0);
+  let votes = [];                           // the choice made on each screen, one per person
   const screens = root.querySelector('.screens');
   const next = root.querySelector('.next');
   let step = 0;
 
   function count() {
-    const total = votes.reduce((a, b) => a + b, 0);
-    screens.querySelectorAll('[data-choice]').forEach(button => {
-      const mine = votes[button.dataset.choice];
-      button.style.setProperty('--share', `${total ? (100 * mine) / total : 0}%`);
-      button.querySelector('span').textContent = mine;
-    });
+    const shown = [...screens.children];
+    const cast = shown.map((_, voter) => votes[voter]).filter(Boolean);
+    shown.forEach((el, voter) => el.querySelectorAll('[data-choice]').forEach(button => {
+      const { choice } = button.dataset;
+      const tally = cast.filter(v => v === choice).length;
+      button.style.setProperty('--share', `${cast.length ? (100 * tally) / cast.length : 0}%`);
+      button.setAttribute('aria-pressed', votes[voter] === choice);
+      button.querySelector('span').textContent = tally;
+    }));
   }
 
   function build(to) {
     step = to;
+    if (step < CLICKABLE) votes = [];
     const labels = step >= SHARED ? ['Your screen', "Friend's screen"] : ['Your screen'];
-    screens.innerHTML = labels.map(label => screen(label, step)).join('');
+    screens.innerHTML = labels.map((label, voter) => screen(label, voter, step)).join('');
     root.querySelector('.note').textContent = LAYERS[step].note;
     next.textContent = step < LAYERS.length - 1 ? `Add ${LAYERS[step + 1].name}` : 'Start again';
     root.querySelectorAll('[data-step]').forEach((button, i) => {
@@ -83,7 +87,10 @@ export function mountLayers(root) {
     if (!button) return;
     if (button === next) build((step + 1) % LAYERS.length);
     else if (button.dataset.step) build(Number(button.dataset.step));
-    else if (step >= CLICKABLE) { votes[button.dataset.choice]++; count(); }
+    else if (step >= CLICKABLE) {
+      votes[button.closest('.screen').dataset.voter] = button.dataset.choice;
+      count();
+    }
   });
   build(0);
 }
