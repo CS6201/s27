@@ -12,7 +12,7 @@ This course requires students to submit assignments, participate in in-class act
 
 You may use AI tools such as ChatGPT, GitHub Copilot or Gemini for the programming assignments, under strict conditions. Your submission must say which tools you used, exactly where in the code you used them, and how. The instructors and TAs may deduct marks if this is missing or incomplete.
 
-You are still expected to understand all of the code you submit, including any part an AI tool wrote. Most of the marks are for understanding the code. Code that runs correctly will not score well if you cannot explain it.
+You are still expected to review all of the code before you submit, including any part an AI tool wrote. Most of the marks are for understanding the code. Code that runs correctly will not score well if you cannot explain it.
 
 #### Labs
 
