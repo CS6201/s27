@@ -15,12 +15,12 @@ const LAYERS = [
   {
     name: 'JavaScript', does: 'runs when you click a button. It changes the count on your screen without reloading the page.', where: 'Lectures 7 to 9',
     code: "linux.onclick = () => vote = 'Linux';",
-    note: "You get one vote, but you can change it. If you reload the page it's gone, because it was only saved in this tab.",
+    note: "You get one vote, but you can change it. Your vote doesn't update the count for your friend though",
   },
   {
     name: 'Python and SQL', does: 'run on the server, where Flask saves each vote to a database.', where: 'Lectures 2 to 5, 9 and 10',
     code: "INSERT INTO votes VALUES ('Linux');",
-    note: "Your friend can vote now too. We are faking the server part, since this site doesn't have one.",
+    note: "Your friend can vote now too.",
   },
 ];
 const STYLED = 1, CLICKABLE = 2, SHARED = 3;
