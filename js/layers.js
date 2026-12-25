@@ -3,24 +3,24 @@
 
 const LAYERS = [
   {
-    name: 'HTML', does: 'puts the words and buttons on the page.', where: 'Lecture 6',
+    name: 'HTML', does: 'has the question and the two buttons.', where: 'Lecture 6',
     code: '<button>Linux</button>',
-    note: 'A real page, just a plain one. The buttons do nothing yet.',
+    note: "The font and the buttons are your browser's defaults, so they look slightly different in Chrome and Firefox.",
   },
   {
-    name: 'CSS', does: 'decides how it all looks.', where: 'Lectures 6 and 7',
+    name: 'CSS', does: 'is why it stops looking like a website from 1995.', where: 'Lectures 6 and 7',
     code: 'button { border: 2px solid green; }',
-    note: 'Same page, better looking. The buttons still do nothing.',
+    note: "We only added a stylesheet here, so the buttons still don't do anything when you click them.",
   },
   {
-    name: 'JavaScript', does: 'makes it respond to you.', where: 'Lectures 7 to 9',
+    name: 'JavaScript', does: 'runs when you click a button. It changes the count on your screen without reloading the page.', where: 'Lectures 7 to 9',
     code: "linux.onclick = () => vote = 'Linux';",
-    note: 'Go on, vote. For now, only you can see the count.',
+    note: "You get one vote, but you can change it. If you reload the page it's gone, because it was only saved in this tab.",
   },
   {
-    name: 'Python and SQL', does: 'let everyone share it.', where: 'Lectures 2 to 5, 9 and 10',
+    name: 'Python and SQL', does: 'run on the server, where Flask saves each vote to a database.', where: 'Lectures 2 to 5, 9 and 10',
     code: "INSERT INTO votes VALUES ('Linux');",
-    note: 'Vote on either screen. In a real app, a server keeps one count for everyone.',
+    note: "Your friend can vote now too. We are faking the server part, since this site doesn't have one.",
   },
 ];
 const STYLED = 1, CLICKABLE = 2, SHARED = 3;
