@@ -46,20 +46,23 @@ function toggle(open) {
   loadTree().catch(() => {});               // reported when a command needs it
 }
 
-// rm -rf: the page disappears a piece at a time, then git brings it back.
+// rm -rf: everything but the shell disappears a piece at a time, then git brings it back.
 async function wipe() {
-  const main = $('main');
   const input = $('shell-input');
   input.disabled = true;
-  const pieces = [...main.querySelectorAll('h1, h2, h3, p, li, figure, dl, img')].reverse();
-  const pause = Math.min(60, 1400 / pieces.length);
-  for (const piece of pieces) {
-    piece.style.visibility = 'hidden';
-    await wait(pause);
+  const pieces = ['.top', 'main', 'footer']
+    .flatMap(part => [document.querySelector(part), ...document.querySelectorAll(`${part} *`)])
+    .reverse();
+  const STEPS = 40;
+  const batch = Math.ceil(pieces.length / STEPS);
+  for (let i = 0; i < pieces.length; i += batch) {
+    pieces.slice(i, i + batch).forEach(piece => { piece.style.visibility = 'hidden'; });
+    await wait(40);
   }
   await wait(700);
   print('$ git restore .', 'typed');
   await wait(700);
+  pieces.forEach(piece => { piece.style.visibility = ''; });
   await show();
   print('Restored. This is why the first lab is Git.');
   input.disabled = false;
