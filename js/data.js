@@ -19,6 +19,6 @@ export async function loadJSON(name) {
   try {
     return JSON.parse(raw);
   } catch (e) {
-    throw new Error(`data/${name}.json has a typo, often a missing or extra comma. ${e.message}`);
+    throw new Error(`Could not parse data/${name}.json: ${e.message}`);
   }
 }
