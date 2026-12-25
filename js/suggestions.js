@@ -1,11 +1,12 @@
-// What could come next on the command line. On a phone these become the keys above the
+// What could come next on the command line. On a phone these become the keys under the
 // prompt, so the whole shell can be used without a keyboard. Pure, like commands.js.
 // Each suggestion is { label, line, run }: the text on the key, the command line after
 // tapping it, and whether that line is finished and should run straight away.
 
 import { isDirectory, resolve } from './filesystem.js';
 
-const NAMES = ['ls', 'cd', 'cat', 'pwd', 'git', 'vim', 'whoami', 'sudo', 'help', 'clear'];
+const COMMON = ['ls', 'cd', 'cat', 'git', 'vim', 'help'];             // few enough to fit a phone
+const NAMES = [...COMMON, 'pwd', 'whoami', 'date', 'sudo', 'clear'];  // offered once typing starts
 const VIM = ['i', ':help'];               // no way out is offered: finding it is the joke
 
 // Commands that need another word, and where that word comes from.
@@ -30,7 +31,7 @@ export function suggest(line, state) {
   if (state.vim) return VIM.filter(w => w.startsWith(line)).map(w => ({ label: w, line: w, run: true }));
   const [, name, rest] = /^\s*(\S*)(?:\s+(.*))?$/.exec(line);
   if (rest === undefined) {
-    return NAMES.filter(n => n.startsWith(name)).map(n => {
+    return (name ? NAMES : COMMON).filter(n => n.startsWith(name)).map(n => {
       const more = Object.hasOwn(ARGUMENTS, n);
       return { label: n, line: more ? `${n} ` : n, run: !more };
     });

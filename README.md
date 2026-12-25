@@ -112,7 +112,7 @@ Push this folder to a repository with `index.html` at the top level. In the repo
 | `js/data.js`, `js/html.js`, `js/people.js` | Loading files, building HTML, staff entries |
 | `js/menu.js`, `js/theme.js` | The page menu on phones, and the light and dark themes |
 | `js/shell.js`, `js/commands.js`, `js/filesystem.js` | The easter egg. Its files and folders are built from `data/` |
-| `js/suggestions.js`, `js/dock.js` | The easter egg on phones: the keys above the prompt, and staying above the keyboard |
+| `js/suggestions.js` | The easter egg on phones, where the header becomes the shell: the words offered under the prompt |
 | `css/base.css` | Colours, type, header, footer |
 | `css/components.css` | Everything else, one block per component |
 | `tests/` | Checks for the data and the logic |

@@ -2,7 +2,6 @@
 
 import { run } from './commands.js';
 import { loadJSON, loadText } from './data.js';
-import { dock } from './dock.js';
 import { buildTree, complete, show as showPath } from './filesystem.js';
 import { show, workingDirectory } from './router.js';
 import { stepBack, suggest } from './suggestions.js';
@@ -39,7 +38,7 @@ function print(text, className = '') {
   $('shell-log').scrollTop = $('shell-log').scrollHeight;
 }
 
-// The keys above the prompt, shown on touch screens. They are redrawn from the command line,
+// The keys under the prompt, shown on touch screens. They are redrawn from the command line,
 // so typing and tapping can be mixed.
 function key(label, name, onTap) {
   const button = document.createElement('button');
@@ -71,9 +70,8 @@ function toggle(open) {
   $('cursor').setAttribute('aria-expanded', open);
   $('cursor').setAttribute('aria-label', open ? 'Close the shell' : 'Open the shell');
   if (!open) { $('cursor').focus({ preventScroll: true }); return; }
-  if (!$('shell-log').children.length) {
-    print(touch.matches ? 'Tap a command, or tap the prompt to type' : 'Type "help" for more information or press escape to exit');
-  }
+  if (touch.matches) ACTIONS.clear();
+  else if (!$('shell-log').children.length) print('Type "help" for more information or press escape to exit');
   refresh();
   // On a touch screen the keys come first, and the keyboard waits until it is asked for.
   if (!touch.matches) $('shell-input').focus({ preventScroll: true });
@@ -117,10 +115,10 @@ const ACTIONS = {
 async function execute(line) {
   if ($('shell-input').disabled) return;    // rm is still running
   $('shell-input').value = '';
+  if (touch.matches) ACTIONS.clear();       // a phone has room for one command's output
   print(`${promptText()} ${line}`, 'typed');
   if (line.trim()) history.push(line);
   place = history.length;
-  const typed = $('shell-log').lastElementChild;
   try {
     await loadTree();
   } catch (e) {
@@ -130,8 +128,10 @@ async function execute(line) {
   const result = run(line, { ...state, cwd: workingDirectory(), now: new Date() });
   if (result.vim !== undefined) state.vim = result.vim;
   print(result.text);
-  // A phone shows few lines, so long output starts at its first line, not its last.
-  if (touch.matches) $('shell-log').scrollTop = typed.offsetTop - $('shell-log').offsetTop;
+  if (touch.matches) {
+    $('shell-log').scrollTop = 0;           // long output is read from its first line
+    if (!result.text) ACTIONS.clear();      // after cd, the page itself is the output
+  }
   ACTIONS[result.action]?.(result);
   refresh();
 }
@@ -165,7 +165,10 @@ export function startShell() {
   $('shell-close').addEventListener('click', () => toggle(false));
   // Tapping a key or Run must not take focus from the prompt, or the keyboard would close.
   $('shell').addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
-  dock($('shell'), $('shell-input'));
+  // Touching the page folds the output away, so it never stays in front of what is being read.
+  document.addEventListener('pointerdown', e => {
+    if (touch.matches && !$('shell-input').disabled && !e.target.closest('#shell')) ACTIONS.clear();
+  });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !$('shell').hidden) { toggle(false); return; }
     const typing = e.target.closest?.('input:not([type=radio]), textarea');

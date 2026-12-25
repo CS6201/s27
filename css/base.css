@@ -89,7 +89,7 @@ time, .date, .code, code, #shell, .prompt, .tree, .links, .day { font-family: Re
 #theme { color: var(--soft); min-width: 3rem; text-align: right; }
 #theme:hover { color: var(--green); }
 
-/* Shell. It docks to the bottom like the terminal in an editor. Being sticky, it also
+/* Shell. With a mouse, it docks to the bottom like the terminal in an editor. Being sticky, it also
    takes up room at the end of the page, so everything can still be scrolled into view. */
 #shell { position: sticky; bottom: 0; z-index: 2; background: var(--band); padding: .9rem var(--gutter) 1rem; border-top: 3px solid var(--green); font-size: .95rem; }
 #shell-log { max-height: 30vh; overflow-y: auto; }
@@ -100,27 +100,35 @@ time, .date, .code, code, #shell, .prompt, .tree, .links, .day { font-family: Re
 #shell-input { flex: 1; min-width: 0; font: inherit; font-variation-settings: inherit; color: inherit; background: none; border: 0; padding: 0; caret-color: var(--green); outline: none; }
 #shell-keys, #shell-close, #shell-run { display: none; }
 
-/* On a touch screen the shell grows keys, and moves up when the keyboard opens (js/dock.js). */
+#shell-input::placeholder { color: transparent; }
+
+/* On a touch screen the header itself becomes the shell: the prompt stays where it was and
+   takes input, with one row of suggestions under it. Being at the top, it is never behind the
+   keyboard. Output unfolds below, and folds away when the page is touched. */
 @media (pointer: coarse) {
   #cursor { display: grid; place-items: center start; min-width: 2.75rem; min-height: 2.75rem; }
-  #shell { padding-block: 0 .4rem; transform: translateY(calc(-1 * var(--lift, 0px))); }
-  #shell-log { max-height: calc(var(--visible, 100vh) * .28); overscroll-behavior: contain; padding-top: .7rem; }
-
-  #shell-keys { display: flex; flex-wrap: wrap; gap: .4rem; max-height: 8.2rem; overflow-y: auto; overscroll-behavior: contain; padding: .6rem 0 .3rem; }
-  #shell-keys button { flex: none; min-width: 2.75rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 2.75rem; padding: 0 .75rem; background: var(--paper); border-bottom: 2px solid var(--rule); touch-action: manipulation; }
-  #shell-keys button:active { background: var(--green); color: var(--paper); }
+  #shell { position: fixed; inset: 0 0 auto; z-index: 3; display: flex; flex-direction: column; padding: 0; border-top: 0; border-bottom: 3px solid var(--green); }
+  body:has(#shell:not([hidden])) main { padding-top: calc(clamp(2.25rem, 6vw, 4.25rem) + 2.75rem); }
 
   /* 16px, because iOS zooms the page into any smaller input. */
-  #shell-form { align-items: center; font-size: 1rem; }
-  #shell-prompt { max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
-  #shell-input { height: 2.75rem; }
+  #shell-form { order: -2; align-items: center; height: var(--header); padding: 0 var(--gutter); font-size: 1rem; }
+  #shell-prompt { max-width: 60%; overflow: hidden; text-overflow: ellipsis; }
+  #shell-input { height: 100%; }
+  #shell-input::placeholder { color: var(--soft); opacity: 1; }
   /* Run and Close share a place: Close while the line is empty, Run once it is not. */
   #shell-run, #shell-close { min-height: 2.75rem; min-width: 3.5rem; text-align: right; font-weight: 700; }
   #shell-run { color: var(--green); }
   #shell-input:not(:placeholder-shown) ~ #shell-run, #shell-input:placeholder-shown ~ #shell-close { display: block; }
 
-  /* With the keyboard open there is little height left, so the keys become one row. */
-  #shell:has(#shell-input:focus) #shell-keys { flex-wrap: nowrap; overflow: auto hidden; }
+  #shell-keys { order: -1; display: flex; overflow: auto hidden; overscroll-behavior: contain; scrollbar-width: none; padding: 0 calc(var(--gutter) - .6rem); mask-image: linear-gradient(to left, transparent, #000 var(--gutter)); }
+  #shell-keys button { flex: none; min-width: 2.4rem; max-width: 15rem; min-height: 2.75rem; padding: 0 .6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; touch-action: manipulation; }
+  #shell-keys button:active { color: var(--green); }
+
+  #shell-log { max-height: 30vh; overscroll-behavior: contain; padding: .6rem var(--gutter) .8rem; border-top: 1px solid var(--rule); font-size: .875rem; }
+  #shell-log:empty { display: none; }
+}
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  #shell { animation: unfold .16s ease-out; }
 }
 
 main { flex: 1; padding: clamp(2.25rem, 6vw, 4.25rem) var(--gutter) 5rem; }
