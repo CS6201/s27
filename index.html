@@ -48,9 +48,12 @@
 </footer>
 <section id="shell" aria-label="Shell" hidden>
   <div id="shell-log" role="log"></div>
+  <div id="shell-keys" role="group" aria-label="Suggested commands"></div>
   <form id="shell-form">
     <label for="shell-input" id="shell-prompt">$</label>
-    <input id="shell-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <input id="shell-input" placeholder=" " autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    <button id="shell-run" type="submit">Run</button>
+    <button id="shell-close" type="button">Close</button>
   </form>
 </section>
 <noscript><p>This site needs JavaScript to load the course schedule.</p></noscript>
