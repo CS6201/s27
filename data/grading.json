@@ -1,0 +1,66 @@
+{
+  "note": "The instructors may change this distribution as the course progresses.",
+  "components": [
+    {
+      "name": "Paper exams",
+      "parts": [
+        {
+          "name": "Mid-semester",
+          "weight": 15
+        },
+        {
+          "name": "End-semester",
+          "weight": 25
+        }
+      ]
+    },
+    {
+      "name": "Lab exams",
+      "parts": [
+        {
+          "name": "Mid-semester",
+          "weight": 15
+        },
+        {
+          "name": "End-semester",
+          "weight": 15
+        }
+      ]
+    },
+    {
+      "name": "Assignments",
+      "parts": [
+        {
+          "name": "A1",
+          "weight": 5
+        },
+        {
+          "name": "A2",
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "name": "Quizzes",
+      "parts": [
+        {
+          "name": "Quiz 1",
+          "weight": 5
+        },
+        {
+          "name": "Quiz 2",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "name": "Lab submissions",
+      "parts": [
+        {
+          "name": "Lab submissions",
+          "weight": 5
+        }
+      ]
+    }
+  ]
+}

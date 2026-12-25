@@ -1,0 +1,103 @@
+{
+  "info": "This schedule is not final, and more examinations may be added during the semester.",
+  "examinations": [
+    {
+      "name": "Quiz 1",
+      "date": "2027-01-30",
+      "endDate": "",
+      "time": "8:45 to 9:30",
+      "sets": [
+        {
+          "name": "Set A",
+          "paper": "",
+          "key": ""
+        },
+        {
+          "name": "Set B",
+          "paper": "",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "Mid Semester Exam",
+      "date": "2027-02-24",
+      "endDate": "2027-03-01",
+      "time": "",
+      "sets": [
+        {
+          "name": "",
+          "paper": "",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "Mid Lab Exam",
+      "date": "2027-03-03",
+      "endDate": "",
+      "time": "",
+      "sets": [
+        {
+          "name": "Set A",
+          "paper": "",
+          "key": ""
+        },
+        {
+          "name": "Set B",
+          "paper": "",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "Quiz 2",
+      "date": "2027-03-31",
+      "endDate": "",
+      "time": "8:45 to 9:30",
+      "sets": [
+        {
+          "name": "Set A",
+          "paper": "",
+          "key": ""
+        },
+        {
+          "name": "Set B",
+          "paper": "",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "End Lab Exam",
+      "date": "2027-04-26",
+      "endDate": "",
+      "time": "",
+      "sets": [
+        {
+          "name": "Set A",
+          "paper": "",
+          "key": ""
+        },
+        {
+          "name": "Set B",
+          "paper": "",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "End Semester Exam",
+      "date": "2027-04-29",
+      "endDate": "2027-05-06",
+      "time": "",
+      "sets": [
+        {
+          "name": "",
+          "paper": "",
+          "key": ""
+        }
+      ]
+    }
+  ]
+}

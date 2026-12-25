@@ -1,0 +1,181 @@
+/* One block per component, in the order the pages use them. */
+
+.info { color: var(--soft); max-width: 48rem; margin-top: .75rem; }
+.split { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1rem 2rem; margin-top: clamp(3rem, 7vw, 5rem); }
+.links { display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; font-size: .95rem; margin-top: .25rem; }
+mark { background: var(--green); color: var(--paper); font-size: .8rem; font-weight: 600; padding: .15rem .45rem; margin-left: .35rem; vertical-align: .12em; }
+
+.prose { max-width: 42rem; }
+.prose > * + * { margin-top: 1rem; }
+.prose :is(ul, ol) { padding-left: 1.4rem; list-style: revert; }
+.prose img { max-width: 100%; }
+.prose code { font-size: .94em; background: var(--band); padding: .1em .3em; }
+.prose pre { background: var(--band); padding: 1rem; overflow-x: auto; }
+.prose pre code { padding: 0; }
+
+/* About: introduction */
+.intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 3.5rem; align-items: start; }
+.intro h1 { font-size: clamp(2.6rem, 6.4vw, 4.5rem); line-height: 1; letter-spacing: -.04em; text-wrap: wrap; }
+.intro .code { color: var(--green); margin-top: 1.1rem; font-size: 1.0625rem; }
+.intro .prose { padding-top: .35rem; }
+
+/* About: sequence diagram */
+figure { margin-top: clamp(2.5rem, 7vw, 5rem); }
+figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; color: var(--soft); margin-top: .75rem; }
+#replay { color: var(--ink); text-decoration: underline 1.5px var(--green); text-underline-offset: .22em; }
+#replay:hover { color: var(--green); }
+#diagram svg { display: block; overflow: visible; }
+#diagram .life { stroke: var(--rule); }
+#diagram text { fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; }
+#diagram .actor { font-weight: 700; }
+#diagram .code { font-size: 14px; }
+#diagram .where { fill: var(--soft); font-size: 15px; }
+#diagram .wire { fill: none; stroke: var(--green); stroke-width: 2; }
+#diagram .reply .wire { stroke-dasharray: 5 4; }
+#diagram .tip { fill: var(--green); }
+#diagram .hit { fill: transparent; }
+#diagram .msg { text-decoration: none; }
+#diagram .msg:is(:hover, :focus-visible) .hit { fill: var(--band); }
+#diagram .msg:is(:hover, :focus-visible) text { stroke: var(--band); }
+#diagram .msg:is(:hover, :focus-visible) .where { fill: var(--green); }
+@media (prefers-reduced-motion: no-preference) {
+  .play .msg { --at: calc(.25s + var(--i) * .5s); }
+  .play .arrow { animation: travel .45s var(--at) ease-in-out backwards; }
+  .play .msg text { animation: appear .25s var(--at) backwards; }
+}
+@keyframes travel { from { clip-path: var(--hide); } to { clip-path: inset(-20px); } }
+@keyframes appear { from { opacity: 0; } }
+
+/* About: coming up */
+.upcoming div { display: grid; grid-template-columns: 11rem 1fr auto; gap: 0 1.5rem; padding: .35rem 0; }
+.upcoming dt { color: var(--soft); }
+
+/* About: grading. Each block's area is its share of the grade. */
+.grades { display: flex; gap: 3px; height: 23rem; }
+.grades ul { display: flex; gap: 3px; min-width: 0; min-height: 0; }
+.component, .stack { flex: var(--w) 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.component { background: var(--band-strong); padding: 3px; }
+.component h3 { display: flex; justify-content: space-between; gap: .75rem; font-size: 1rem; line-height: 1.3; padding: .4rem .6rem .45rem; }
+.component ul { flex: 1; flex-direction: column; }
+.component ul li { flex: var(--w) 1 0; min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-content: flex-start; gap: 0 .6rem; background: var(--band); padding: .4rem .6rem; line-height: 1.35; }
+.stack > ul { flex: 1; flex-direction: column; }
+.stack .component ul { flex-direction: row; }
+.stack .component ul li { font-size: .92rem; padding-block: .25rem; }
+.stack .component h3 { padding-block: .2rem .3rem; }
+
+/* Lectures: section picker */
+.picker { border: 0; padding: 0; margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem 0; }
+.picker legend { position: absolute; left: -99rem; }
+.picker input { position: absolute; opacity: 0; }
+.picker span { display: block; padding: .3rem .9rem; border: 1px solid var(--rule); margin-right: -1px; cursor: pointer; }
+.picker span:hover { color: var(--green); }
+.picker input:checked + span { background: var(--green); border-color: var(--green); color: var(--paper); }
+.picker input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 3px; }
+
+/* Lectures and labs: commit graph. The first date's dot sits at --y. */
+.log { --y: 1.95rem; --line: 1.75rem; margin-top: 2rem; }
+.log li { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 1.5rem; }
+.log li:nth-child(odd) { background: var(--band); }
+.graph { position: relative; }
+.when { padding: calc(var(--y) - var(--line) / 2) 0 1rem; line-height: var(--line); }
+.when > span { display: block; position: relative; padding-left: 4.25rem; white-space: nowrap; }
+.lanes-1 .when > span { padding-left: 3.1rem; }
+.when small { font-size: .85rem; color: var(--soft); margin-left: .35rem; }
+.when > span::before { content: ''; position: absolute; left: 1rem; top: calc(var(--line) / 2 - .45rem); width: .9rem; height: .9rem; border: 2.5px solid var(--green); border-radius: 50%; background: var(--paper); z-index: 1; }
+.when > .lane-b::before { left: 2.125rem; }
+.when > .done::before { background: var(--green); }
+.rail { position: absolute; left: calc(1.45rem - 1px); top: 0; bottom: 0; width: 2px; background: var(--green); }
+.rail.second { left: calc(2.575rem - 1px); }
+.rail.from { top: var(--y); }
+.rail.to { bottom: auto; height: var(--y); }
+.rail.second.to { height: calc(var(--y) + var(--line)); }
+.fork, .merge { position: absolute; left: 1.0125rem; width: 2rem; height: 2rem; overflow: visible; }
+.fork { bottom: 0; }
+.merge { top: 0; }
+.fork path, .merge path { fill: none; stroke: var(--green); stroke-width: 2; }
+.what { padding: calc(var(--y) - .84rem) 1rem 1rem 0; }
+.what h2 { font-size: 1.125rem; line-height: 1.5; }
+.note { font-size: .95rem; color: var(--soft); }
+.lanes-2 li { min-height: 5.6rem; }
+
+/* Assignments */
+.assignments { margin-top: 2.5rem; }
+.assignments li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; padding: 1.75rem 1.25rem; }
+.assignments li:nth-child(odd) { background: var(--band); }
+.assignments a { font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 700; letter-spacing: -.02em; }
+.back { margin-bottom: 1rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 1.75rem 0; }
+.facts dt { color: var(--soft); }
+.open-pdf { margin-top: 1.75rem; }
+.pdf { width: 100%; height: 85vh; min-height: 32rem; border: 1px solid var(--rule); margin-top: 1rem; }
+
+/* Exams */
+.exams { margin-top: 2.5rem; }
+.exams li { display: grid; grid-template-columns: 23rem minmax(0, 1fr) auto; gap: .25rem 1.5rem; align-items: baseline; padding: 1.5rem 1.25rem; }
+.exams li:nth-child(odd) { background: var(--band); }
+.exams .day { font-size: 2.1rem; font-weight: 700; line-height: 1.2; letter-spacing: -.03em; }
+.exams .unset { font-size: 1.25rem; font-weight: 400; letter-spacing: 0; color: var(--soft); }
+.exams .over .day { color: var(--soft); }
+.exams .links span, .countdown { color: var(--soft); }
+
+/* Resources: directory tree */
+.tree { margin-top: 2.25rem; line-height: 1.7; }
+.tree > p, .tree h2 { font-size: 1.0625rem; font-weight: 700; line-height: inherit; color: var(--green); }
+.tree li { position: relative; padding: .3rem 0 .3rem 2.4rem; }
+.tree > ul { padding-left: .5rem; }
+.tree li ul { padding-left: .5rem; }
+.tree li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1.5px solid var(--rule); }
+.tree li:last-child::before { bottom: auto; height: 1.2rem; }
+.tree li::after { content: ''; position: absolute; left: 0; top: 1.2rem; width: 1.7rem; border-top: 1.5px solid var(--rule); }
+
+/* Policy */
+.policy { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem 3rem; margin-top: 2.75rem; align-items: start; }
+.policy nav { position: sticky; top: calc(var(--header) + 1.5rem); }
+.policy nav li + li { margin-top: .5rem; }
+.policy nav a { text-decoration: none; color: var(--soft); }
+.policy nav a:hover { color: var(--green); }
+.policy .prose h2 { font-size: 1.375rem; margin-top: 3rem; }
+.policy .prose h2:first-child { margin-top: 0; }
+.policy .prose h3 { margin-top: 1.5rem; }
+.policy .prose h3 + p { margin-top: .25rem; }
+
+/* Staff */
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 2.25rem 2rem; }
+.person { display: flex; gap: 1.1rem; min-width: 0; }
+.person img { width: 7.5rem; height: 7.5rem; object-fit: cover; flex: none; }
+.person p { font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; }
+.more { margin-top: 2.25rem; }
+
+@media (max-width: 64rem) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .exams li { grid-template-columns: 18rem minmax(0, 1fr) auto; }
+  .exams .day { font-size: 1.65rem; }
+}
+@media (max-width: 46rem) {
+  .intro, .policy { grid-template-columns: minmax(0, 1fr); }
+  .policy nav { position: static; }
+  #diagram .code { font-size: 12.5px; }
+  #diagram .where { font-size: 13px; }
+  #diagram .actor { font-size: 14px; }
+  .upcoming div { grid-template-columns: 1fr auto; padding: .5rem 0; }
+  .upcoming dt { grid-column: 1 / -1; }
+  .person img { width: 6rem; height: 6rem; }
+
+  .grades, .grades > .stack > ul { flex-direction: column; height: auto; }
+  .component, .stack { flex: none; }
+  .component { min-height: calc(var(--w) * .34rem); }
+  .component ul { flex-direction: row; }
+
+  /* The graph keeps its lanes, and the topic moves under the dates. */
+  .log { --y: 1.6rem; }
+  .log li { grid-template-columns: minmax(0, 1fr); position: relative; }
+  .graph { position: static; }
+  .when { padding-bottom: 0; }
+  .what { padding: .1rem 1rem 1.1rem 4.25rem; }
+  .lanes-1 .what { padding-left: 3.1rem; }
+
+  .exams li { grid-template-columns: minmax(0, 1fr) auto; padding: 1.25rem 1rem; }
+  .exams li > div { grid-row: 2; grid-column: 1 / -1; }
+  .exams .day { font-size: 1.375rem; white-space: nowrap; }
+  .exams .unset { font-size: 1.125rem; }
+}

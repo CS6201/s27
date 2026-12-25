@@ -1,0 +1,77 @@
+{
+  "info": "Wednesdays, 14:00 to 17:00 in H-105. Bring a laptop to every session.",
+  "labs": [
+    {
+      "number": 1,
+      "date": "2027-01-09",
+      "topic": "Git and Github",
+      "note": "This lab is on a Saturday.",
+      "slides": "",
+      "activity": ""
+    },
+    {
+      "number": 2,
+      "date": "2027-01-13",
+      "topic": "Shell Scripting",
+      "note": "",
+      "slides": "",
+      "activity": ""
+    },
+    {
+      "number": 3,
+      "date": "2027-02-03",
+      "topic": "Python Basics, Files and Functions",
+      "note": "",
+      "slides": "",
+      "activity": ""
+    },
+    {
+      "number": 4,
+      "date": "2027-02-10",
+      "topic": "Python Modules",
+      "note": "",
+      "slides": "",
+      "activity": ""
+    },
+    {
+      "number": 5,
+      "date": "2027-02-17",
+      "topic": "Advanced Python",
+      "note": "",
+      "slides": "",
+      "activity": ""
+    },
+    {
+      "number": 6,
+      "date": "2027-03-17",
+      "topic": "HTML and CSS",
+      "note": "",
+      "slides": "",
+      "activity": ""
+    },
+    {
+      "number": 7,
+      "date": "2027-03-24",
+      "topic": "JavaScript",
+      "note": "",
+      "slides": "",
+      "activity": ""
+    },
+    {
+      "number": 8,
+      "date": "2027-04-14",
+      "topic": "SQL and NoSQL",
+      "note": "",
+      "slides": "",
+      "activity": ""
+    },
+    {
+      "number": 9,
+      "date": "2027-04-21",
+      "topic": "Building Web APIs",
+      "note": "",
+      "slides": "",
+      "activity": ""
+    }
+  ]
+}

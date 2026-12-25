@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  Reading the source? Good habit.
+  This site has a working shell in it. Press the backtick key, or click the cursor
+  at the top of any page, and type "help".
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISS</title>
+<meta name="description" content="Course website for Introduction to Software Systems, Spring 2027, IIIT Hyderabad.">
+<link rel="icon" type="image/jpeg" href="images/iiit.jpg">
+<link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<script>
+  // Runs before the page paints, so a saved theme does not flash.
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<button class="skip" id="skip" type="button">Skip to content</button>
+<header class="top">
+  <div class="bar">
+    <div class="prompt">
+      <a href="#" aria-label="ISS home">iss:<b id="path">~</b>$</a>
+      <button id="cursor" type="button" aria-label="Open the shell" aria-expanded="false" aria-controls="shell"></button>
+    </div>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#lectures">Lectures</a>
+      <a href="#labs">Labs</a>
+      <a href="#assignments">Assignments</a>
+      <a href="#examinations">Exams</a>
+      <a href="#resources">Resources</a>
+      <a href="#course-policy">Policy</a>
+      <a href="#staff">Staff</a>
+    </nav>
+    <button id="theme" type="button">Dark</button>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<script>
+  // Browsers refuse to load modules and data from file:// addresses.
+  if (location.protocol === 'file:') {
+    document.getElementById('main').textContent = 'To preview this site, run "python3 server.py" in its folder.';
+  }
+</script>
+<footer>
+  <span>International Institute of Information Technology, Hyderabad</span>
+  <span id="load-stats"></span>
+</footer>
+<section id="shell" aria-label="Shell" hidden>
+  <div id="shell-log" role="log"></div>
+  <form id="shell-form">
+    <label for="shell-input" id="shell-prompt">$</label>
+    <input id="shell-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  </form>
+</section>
+<noscript><p>This site needs JavaScript to load the course schedule.</p></noscript>
+</body>
+</html>

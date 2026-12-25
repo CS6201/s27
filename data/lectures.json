@@ -1,0 +1,117 @@
+{
+  "info": "8:30 to 9:55. Section A meets in SH-1 and Section B in SH-2.",
+  "lectures": [
+    {
+      "number": 0,
+      "sectionA": "2027-01-02",
+      "sectionB": "2027-01-02",
+      "topic": "Course Introduction; Computer Setup",
+      "note": "",
+      "material": []
+    },
+    {
+      "number": 1,
+      "sectionA": "2027-01-06",
+      "sectionB": "2027-01-09",
+      "topic": "Shell and Scripting",
+      "note": "",
+      "material": []
+    },
+    {
+      "number": 2,
+      "sectionA": "2027-01-13",
+      "sectionB": "2027-01-20",
+      "topic": "Python 1: Variables, Statements, Conditions, Vectorization, Loops",
+      "note": "Section B meets in the afternoon on 20 Jan, in place of Saturday 16 Jan.",
+      "material": []
+    },
+    {
+      "number": 3,
+      "sectionA": "2027-01-20",
+      "sectionB": "2027-01-23",
+      "topic": "Python 2: Data Structures",
+      "note": "",
+      "material": []
+    },
+    {
+      "number": 4,
+      "sectionA": "2027-02-03",
+      "sectionB": "2027-02-06",
+      "topic": "Python 3: Files and Functions",
+      "note": "",
+      "material": []
+    },
+    {
+      "number": 5,
+      "sectionA": "2027-02-10",
+      "sectionB": "2027-02-17",
+      "topic": "Python 4: Modules",
+      "note": "",
+      "material": []
+    },
+    {
+      "number": 6,
+      "sectionA": "2027-02-20",
+      "sectionB": "2027-02-24",
+      "topic": "Web Tech: HTML/CSS",
+      "note": "",
+      "material": []
+    },
+    {
+      "number": 7,
+      "sectionA": "2027-03-03",
+      "sectionB": "2027-03-11",
+      "topic": "Web Tech: CSS and Introduction to Javascript",
+      "note": "Thursday 11 Mar follows the Wednesday timetable.",
+      "material": []
+    },
+    {
+      "number": 8,
+      "sectionA": "2027-03-17",
+      "sectionB": "2027-03-20",
+      "topic": "Javascript 1",
+      "note": "",
+      "material": []
+    },
+    {
+      "number": 9,
+      "sectionA": "2027-03-24",
+      "sectionB": "2027-03-27",
+      "topic": "Javascript 2 and Datastores/SQL",
+      "note": "",
+      "material": []
+    },
+    {
+      "number": 10,
+      "sectionA": "2027-04-03",
+      "sectionB": "2027-04-10",
+      "topic": "Datastores: SQL and NoSQL",
+      "note": "",
+      "material": []
+    },
+    {
+      "number": 11,
+      "sectionA": "2027-04-14",
+      "sectionB": "2027-04-17",
+      "topic": "Software System Overview",
+      "note": "",
+      "material": []
+    },
+    {
+      "number": 12,
+      "sectionA": "2027-04-21",
+      "sectionB": "2027-04-24",
+      "topic": "Software System Development",
+      "note": "",
+      "material": []
+    },
+    {
+      "number": 13,
+      "sectionA": "2027-04-26",
+      "sectionB": "2027-04-26",
+      "topic": "Closing Lecture",
+      "note": "Monday 26 Apr follows the Wednesday timetable.",
+      "material": []
+    }
+  ]
+}

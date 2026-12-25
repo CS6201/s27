@@ -1,0 +1,36 @@
+{
+  "note": "Please email a TA at least 24 hours before coming to their office hours.",
+  "instructors": [
+    {
+      "name": "Anil Kumar Nelakanti",
+      "email": "akn@iiit.ac.in",
+      "photo": "images/akn.jpg",
+      "website": "aikn.github.io",
+      "researchLab": "MT-NLP Lab, LTRC"
+    },
+    {
+      "name": "Anoop M Namboodiri",
+      "email": "anoop@iiit.ac.in",
+      "photo": "images/amn.jpg",
+      "website": "faculty.iiit.ac.in/~anoop/",
+      "researchLab": "Biometrics and Secure ID Lab, CVIT"
+    }
+  ],
+  "tas": [
+    {
+      "name": "Abhyudit Singh",
+      "email": "abhyudit.singh@research.iiit.ac.in",
+      "photo": "images/abhyudit.jpg",
+      "hours": "17:00 - 18:00, Thursday",
+      "location": "MT-NLP Lab, LTRC"
+    },
+    {
+      "name": "Archit Choudhary",
+      "email": "archit.choudhary@research.iiit.ac.in",
+      "photo": "images/archit.jpg",
+      "hours": "16:00 - 17:00, Monday",
+      "location": "MT-NLP Lab, LTRC"
+    }
+  ],
+  "moreTas": "Other TAs will be announced later."
+}

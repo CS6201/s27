@@ -1,0 +1,39 @@
+{
+  "resources": [
+    {
+      "type": "Cheat Sheet",
+      "title": "Git Basics",
+      "link": "https://git-scm.com/cheat-sheet.pdf"
+    },
+    {
+      "type": "Cheat Sheet",
+      "title": "Bash",
+      "link": "https://www.zero2devops.com/blog/bash-scripting-cheat-sheet"
+    },
+    {
+      "type": "Tutorial",
+      "title": "Learn Bash in Y Minutes",
+      "link": "https://learnxinyminutes.com/bash/"
+    },
+    {
+      "type": "Tutorial",
+      "title": "Bash- W3Schools",
+      "link": "https://www.w3schools.com/bash/"
+    },
+    {
+      "type": "Cheat Sheet",
+      "title": "Python Cheat Sheet",
+      "link": "assets/reference_pythonCheatSheet.pdf"
+    },
+    {
+      "type": "Question Bank",
+      "title": "Python Practice Questions",
+      "link": "assets/reference_pythonQuestionBank.pdf"
+    },
+    {
+      "type": "Question Bank",
+      "title": "JS Practice Examples (Debounce & Throttle)",
+      "link": "assets/JSPracticeExamples.pdf"
+    }
+  ]
+}
