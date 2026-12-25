@@ -38,9 +38,10 @@ test('every key leads to a command that works', () => {
   [[], ...[...state.tree.keys()].map(name => [name]), ['assignments', 'a1']].forEach(cwd => visit('', { ...state, cwd }));
 });
 
-test('vim offers a way out', () => {
+test('vim does not give away how to quit', () => {
   const inside = { ...state, vim: true };
-  assert.ok(suggest('', inside).some(s => run(s.line, inside).vim === false));
+  ['', ':', ':q', ':w'].forEach(line =>
+    assert.ok(suggest(line, inside).every(s => run(s.line, inside).vim)));
 });
 
 test('stepping back removes one word or folder', () => {

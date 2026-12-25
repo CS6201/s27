@@ -6,7 +6,7 @@
 import { isDirectory, resolve } from './filesystem.js';
 
 const NAMES = ['ls', 'cd', 'cat', 'pwd', 'git', 'vim', 'whoami', 'sudo', 'help', 'clear'];
-const VIM = ['i', ':help', ':q!'];
+const VIM = ['i', ':help'];               // no way out is offered: finding it is the joke
 
 // Commands that need another word, and where that word comes from.
 const ARGUMENTS = {
