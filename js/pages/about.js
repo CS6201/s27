@@ -1,6 +1,6 @@
 import { loadJSON, loadText } from '../data.js';
-import { mountDiagram } from '../diagram.js';
 import { esc, inline, md, split, time, timeRange } from '../html.js';
+import { layersDemo, mountLayers } from '../layers.js';
 import { people } from '../people.js';
 import { meetings, nextOn, today } from '../schedule.js';
 import { getSection } from '../section.js';
@@ -51,16 +51,12 @@ export async function render() {
       <div><h1>Introduction to Software Systems</h1><p class="code">CS6.201, Spring 2027</p></div>
       <div class="prose">${md(intro)}</div>
     </div>
-    <figure>
-      <div id="diagram"></div>
-      <figcaption>One page load, and where the course teaches each step.
-        <button id="replay" type="button">Run it again</button></figcaption>
-    </figure>
+    ${layersDemo()}
     ${soon ? split('Coming up', soon) : ''}
     ${split('Grading', gradeMap(grading))}
     ${split('Instructors', people(staff.instructors))}`;
 }
 
 export function mount(main) {
-  mountDiagram(main.querySelector('#diagram'), main.querySelector('#replay'));
+  mountLayers(main.querySelector('.layers'));
 }

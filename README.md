@@ -108,7 +108,7 @@ Push this folder to a repository with `index.html` at the top level. In the repo
 | `js/pages/` | One module per page. Each exports `render()`, and `mount()` if it needs events |
 | `js/schedule.js` | Date logic, with no page code in it |
 | `js/log.js` | The commit graph on the Lectures and Labs pages |
-| `js/diagram.js` | The diagram on the About page. It names lecture and lab numbers, so update it if they change |
+| `js/layers.js` | The poll demo on the About page. It names lecture numbers, so update it if they change |
 | `js/data.js`, `js/html.js`, `js/people.js` | Loading files, building HTML, staff entries |
 | `js/menu.js`, `js/theme.js` | The page menu on phones, and the light and dark themes |
 | `js/shell.js`, `js/commands.js`, `js/filesystem.js` | The easter egg. Its files and folders are built from `data/` |

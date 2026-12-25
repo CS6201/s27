@@ -19,32 +19,37 @@ mark { background: var(--green); color: var(--paper); font-size: .8rem; font-wei
 .intro .code { color: var(--green); margin-top: 1.1rem; font-size: 1.0625rem; }
 .intro .prose { padding-top: .35rem; }
 
-/* About: sequence diagram */
-figure { margin-top: clamp(2.5rem, 7vw, 5rem); }
-figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; color: var(--soft); margin-top: .75rem; }
-#replay { color: var(--ink); text-decoration: underline 1.5px var(--green); text-underline-offset: .22em; }
-#replay:hover { color: var(--green); }
-#diagram svg { display: block; overflow: visible; }
-#diagram .life { stroke: var(--rule); }
-#diagram text { fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; }
-#diagram .actor { font-weight: 700; }
-#diagram .code { font-size: 14px; }
-#diagram .where { fill: var(--soft); font-size: 15px; }
-#diagram .wire { fill: none; stroke: var(--green); stroke-width: 2; }
-#diagram .reply .wire { stroke-dasharray: 5 4; }
-#diagram .tip { fill: var(--green); }
-#diagram .hit { fill: transparent; }
-#diagram .msg { text-decoration: none; }
-#diagram .msg:is(:hover, :focus-visible) .hit { fill: var(--band); }
-#diagram .msg:is(:hover, :focus-visible) text { stroke: var(--band); }
-#diagram .msg:is(:hover, :focus-visible) .where { fill: var(--green); }
+/* About: the poll that is built one layer at a time */
+.layers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.75rem 3.5rem; margin-top: clamp(3rem, 7vw, 5.5rem); }
+.layers > h2 { grid-column: 1 / -1; font-size: clamp(1.5rem, 3.4vw, 2.1rem); letter-spacing: -.02em; line-height: 1.2; }
+.layers > ol { display: flex; flex-direction: column; gap: 3px; }
+.layers li { flex: 1; position: relative; display: grid; grid-template-columns: 1fr auto; align-content: center; gap: .2rem 1rem; padding: .85rem 1.1rem; border: 1px dashed var(--rule); color: var(--soft); }
+.layers li.added { background: var(--band); border: 1px solid transparent; color: var(--ink); }
+.layers li:has([aria-current]) { background: var(--band-strong); }
+.layers li button { grid-column: 1 / -1; text-align: left; font-size: 1.0625rem; }
+.layers li button::after { content: ''; position: absolute; inset: 0; }
+.layers li button:hover { color: var(--green); }
+.layers li code { font-size: .875rem; overflow-wrap: anywhere; }
+.layers li small { align-self: end; }
+.stage { display: flex; flex-direction: column; background: var(--band); padding: 1.25rem; }
+.screens { flex: 1; display: flex; gap: 1rem; align-items: center; min-height: 17.5rem; }
+.screen { flex: 1; min-width: 0; max-width: 20rem; margin: 0 auto; background: var(--paper); border: 1px solid var(--rule); }
+.whose { font-size: .875rem; color: var(--soft); padding: .35rem .9rem; border-bottom: 1px solid var(--rule); }
+.poll { padding: 1rem .9rem 1.1rem; min-height: 12.5rem; }
+.poll.bare { font-family: serif; font-variation-settings: normal; }
+.poll.bare > * { all: revert; }
+.poll.styled h3 { font-size: 1.375rem; letter-spacing: -.02em; }
+.poll.styled p { color: var(--soft); margin-bottom: .9rem; }
+.poll.styled button { display: flex; justify-content: space-between; width: 100%; padding: .6rem .9rem; font-weight: 700; border: 2px solid var(--green); background: linear-gradient(var(--band-strong), var(--band-strong)) no-repeat 0 0 / var(--share, 0%) 100%; transition: background-size .25s ease-out; }
+.poll.styled button + button { margin-top: .5rem; }
+.poll.styled button:active { transform: translateY(1px); }
+.stage .note { margin: 1rem 0; min-height: 3em; color: var(--ink); text-wrap: balance; }
+.next { align-self: flex-start; background: var(--green); color: var(--paper); font-weight: 700; padding: .6rem 1.2rem; }
+.next:hover { background: var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
-  .play .msg { --at: calc(.25s + var(--i) * .5s); }
-  .play .arrow { animation: travel .45s var(--at) ease-in-out backwards; }
-  .play .msg text { animation: appear .25s var(--at) backwards; }
+  .screen { animation: arrive .3s ease-out; }
 }
-@keyframes travel { from { clip-path: var(--hide); } to { clip-path: inset(-20px); } }
-@keyframes appear { from { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(.5rem); } }
 
 /* About: coming up */
 .upcoming div { display: grid; grid-template-columns: 11rem 1fr auto; gap: 0 1.5rem; padding: .35rem 0; }
@@ -152,11 +157,12 @@ figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   .exams .day { font-size: 1.65rem; }
 }
 @media (max-width: 46rem) {
-  .intro, .policy { grid-template-columns: minmax(0, 1fr); }
+  .intro, .policy, .layers { grid-template-columns: minmax(0, 1fr); }
+  .layers > ol { order: 1; }
+  .layers li { grid-template-columns: minmax(0, 1fr); }
+  .stage { padding: 1rem; }
+  .screens { gap: .6rem; }
   .policy nav { position: static; }
-  #diagram .code { font-size: 12.5px; }
-  #diagram .where { font-size: 13px; }
-  #diagram .actor { font-size: 14px; }
   .upcoming div { grid-template-columns: 1fr auto; padding: .5rem 0; }
   .upcoming dt { grid-column: 1 / -1; }
   .person img { width: 6rem; height: 6rem; }
@@ -181,4 +187,7 @@ figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap
 }
 @media (max-width: 23rem) {
   .exams .countdown { grid-row: 3; }
+  .whose { font-size: .8rem; padding-inline: .5rem; white-space: nowrap; }
+  .poll { padding-inline: .5rem; }
+  .poll.styled button { padding-inline: .5rem; }
 }
