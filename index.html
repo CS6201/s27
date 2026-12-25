@@ -43,12 +43,6 @@
   </div>
 </header>
 <main id="main" tabindex="-1"></main>
-<script>
-  // Browsers refuse to load modules and data from file:// addresses.
-  if (location.protocol === 'file:') {
-    document.getElementById('main').textContent = 'To preview this site, run "python3 server.py" in its folder.';
-  }
-</script>
 <footer>
   <span>International Institute of Information Technology, Hyderabad</span>
   <span id="load-stats"></span>
