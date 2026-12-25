@@ -42,7 +42,7 @@ mark { background: var(--green); color: var(--paper); font-size: .8rem; font-wei
 .poll.styled p { color: var(--soft); margin-bottom: .9rem; }
 .poll.styled button { display: flex; justify-content: space-between; width: 100%; padding: .6rem .9rem; font-weight: 700; border: 2px solid var(--green); background: linear-gradient(var(--band-strong), var(--band-strong)) no-repeat 0 0 / var(--share, 0%) 100%; transition: background-size .25s ease-out; }
 .poll.styled button + button { margin-top: .5rem; }
-.poll.styled button[aria-pressed="true"] { box-shadow: inset 4px 0 var(--green); }
+.poll.styled button[aria-pressed="true"] { box-shadow: inset 8px 0 var(--green); }
 .poll.styled button:active { transform: translateY(1px); }
 .stage .note { margin: 1rem 0; min-height: 3em; color: var(--ink); text-wrap: balance; }
 .next { align-self: flex-start; background: var(--green); color: var(--paper); font-weight: 700; padding: .6rem 1.2rem; }
@@ -190,5 +190,5 @@ mark { background: var(--green); color: var(--paper); font-size: .8rem; font-wei
   .exams .countdown { grid-row: 3; }
   .whose { font-size: .8rem; padding-inline: .5rem; white-space: nowrap; }
   .poll { padding-inline: .5rem; }
-  .poll.styled button { padding-inline: .4rem; font-size: .875rem; }
+  .poll.styled button { padding-inline: .8rem .4rem; font-size: .875rem; }
 }
