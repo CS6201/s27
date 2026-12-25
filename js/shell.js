@@ -40,7 +40,7 @@ function toggle(open) {
   $('cursor').setAttribute('aria-expanded', open);
   $('cursor').setAttribute('aria-label', open ? 'Close the shell' : 'Open the shell');
   if (!open) { $('cursor').focus({ preventScroll: true }); return; }
-  if (!$('shell-log').children.length) print('Type help to see what this does. Escape closes it.');
+  if (!$('shell-log').children.length) print('Type "help" for more information or press escape to exit');
   $('shell-prompt').textContent = promptText();
   $('shell-input').focus({ preventScroll: true });
   loadTree().catch(() => {});               // reported when a command needs it

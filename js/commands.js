@@ -4,13 +4,9 @@
 
 import { HOME, isDirectory, resolve } from './filesystem.js';
 
-const HELP = `ls [path]     list a directory
-cd [path]     change directory, and the page with it
-cat <file>    print a file
-pwd, date, whoami, git, vim, sudo, clear, exit
-
-Tab completes paths, and the up arrow recalls commands.
-Some commands work better than others.`;
+const HELP = `Built-in commands:
+------------------
+        cat cd clear date exit git help ls pwd sudo vim whoami`;
 
 const isFlag = arg => /^-./.test(arg);
 
