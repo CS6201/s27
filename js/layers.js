@@ -4,7 +4,7 @@
 const LAYERS = [
   {
     name: 'HTML', does: 'puts the words and buttons on the page.', where: 'Lecture 6',
-    code: '<button>Chai</button>',
+    code: '<button>Linux</button>',
     note: 'A real page, just a plain one. The buttons do nothing yet.',
   },
   {
@@ -14,17 +14,17 @@ const LAYERS = [
   },
   {
     name: 'JavaScript', does: 'makes it respond to you.', where: 'Lectures 7 to 9',
-    code: 'chai.onclick = () => votes.chai++;',
+    code: 'linux.onclick = () => votes.linux++;',
     note: 'Go on, vote. For now, only you can see the count.',
   },
   {
     name: 'Python and SQL', does: 'let everyone share it.', where: 'Lectures 2 to 5, 9 and 10',
-    code: 'UPDATE votes SET chai = chai + 1;',
+    code: 'UPDATE votes SET linux = linux + 1;',
     note: 'Vote on either screen. In a real app, a server keeps one count for everyone.',
   },
 ];
 const STYLED = 1, CLICKABLE = 2, SHARED = 3;
-const CHOICES = ['Chai', 'Coffee'];
+const CHOICES = ['Windows', 'Linux'];
 
 const escape = s => s.replace(/</g, '&lt;');
 
@@ -34,7 +34,7 @@ const layer = (l, i) => `<li>
 
 const screen = (label, step) => `<div class="screen"><p class="whose">${label}</p>
   <div class="poll ${step >= STYLED ? 'styled' : 'bare'}">
-    <h3>Chai or coffee?</h3>
+    <h3>Windows or Linux?</h3>
     <p>Pick a side.</p>
     ${CHOICES.map((c, i) => `<button type="button" data-choice="${i}">${c}${
       step >= CLICKABLE ? ' <span></span>' : ''}</button>`).join(' ')}

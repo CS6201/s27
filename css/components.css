@@ -189,5 +189,5 @@ mark { background: var(--green); color: var(--paper); font-size: .8rem; font-wei
   .exams .countdown { grid-row: 3; }
   .whose { font-size: .8rem; padding-inline: .5rem; white-space: nowrap; }
   .poll { padding-inline: .5rem; }
-  .poll.styled button { padding-inline: .5rem; }
+  .poll.styled button { padding-inline: .4rem; font-size: .875rem; }
 }
