@@ -179,3 +179,6 @@ figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   .exams .day { font-size: 1.375rem; white-space: nowrap; }
   .exams .unset { font-size: 1.125rem; }
 }
+@media (max-width: 23rem) {
+  .exams .countdown { grid-row: 3; }
+}

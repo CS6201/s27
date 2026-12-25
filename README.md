@@ -110,6 +110,7 @@ Push this folder to a repository with `index.html` at the top level. In the repo
 | `js/log.js` | The commit graph on the Lectures and Labs pages |
 | `js/diagram.js` | The diagram on the About page. It names lecture and lab numbers, so update it if they change |
 | `js/data.js`, `js/html.js`, `js/people.js` | Loading files, building HTML, staff entries |
+| `js/menu.js`, `js/theme.js` | The page menu on phones, and the light and dark themes |
 | `js/shell.js`, `js/commands.js`, `js/filesystem.js` | The easter egg. Its files and folders are built from `data/` |
 | `css/base.css` | Colours, type, header, footer |
 | `css/components.css` | Everything else, one block per component |

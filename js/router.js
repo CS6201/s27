@@ -36,10 +36,8 @@ export function workingDirectory() {
 
 function markCurrent(page) {
   document.querySelectorAll('.bar nav a').forEach(a => {
-    if (a.hash !== `#${page}`) { a.removeAttribute('aria-current'); return; }
-    a.setAttribute('aria-current', 'page');
-    // On phones the links scroll sideways, so bring the current one into view.
-    a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 40;
+    if (a.hash === `#${page}`) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
   });
   document.getElementById('path').textContent = showPath(workingDirectory());
 }

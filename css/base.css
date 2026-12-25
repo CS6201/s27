@@ -103,13 +103,26 @@ main { flex: 1; padding: clamp(2.25rem, 6vw, 4.25rem) var(--gutter) 5rem; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; color: var(--soft); padding: 1.5rem var(--gutter) 2rem; border-top: 1px solid var(--rule); }
 noscript p { padding: 2rem; }
 
+#menu { display: none; }
+
 @media (max-width: 64rem) {
-  /* Only the page links stay in view. The row with the prompt scrolls away. */
-  :root { --header: 3rem; }
-  .top { top: calc(-1 * var(--header)); }
-  .bar { flex-wrap: wrap; gap: 0; height: auto; }
-  .prompt, #theme { height: var(--header); }
-  #theme { margin-left: auto; }
-  .bar nav { order: 3; width: calc(100% + 2 * var(--gutter)); margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); height: var(--header); align-items: center; overflow-x: auto; scrollbar-width: none; }
-  .bar nav a:last-child { padding-right: var(--gutter); }
+  /* The links fold into a menu that reads like a directory listing. */
+  :root { --header: 3.5rem; }
+  .bar { gap: 0; }
+  .prompt { min-width: 0; margin-right: auto; }
+  .prompt a { overflow: hidden; text-overflow: ellipsis; }
+  #cursor { flex: none; }
+  #theme, #menu { display: block; flex: none; height: var(--header); min-width: 0; padding: 0 .75rem; }
+  #menu { order: 3; margin-right: -.75rem; font-weight: 700; }
+  #menu[aria-expanded=true] { color: var(--green); }
+
+  .bar nav { display: none; position: absolute; inset: 100% 0 auto; padding: .9rem var(--gutter) 1.1rem; background: var(--band); border-bottom: 3px solid var(--green); font-family: Recursive, ui-monospace, monospace; font-variation-settings: 'MONO' 1; }
+  .bar nav.open { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+  .bar nav::before { content: '$ ls'; grid-column: 1 / -1; color: var(--soft); }
+  .bar nav a { display: flex; align-items: center; min-height: 2.9rem; padding: 0; font-size: 1.0625rem; text-transform: lowercase; border-top: 1px solid var(--rule); }
+  .bar nav a::after { content: '/'; color: var(--soft); }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .bar nav.open { animation: unfold .16s ease-out; }
+}
+@keyframes unfold { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
