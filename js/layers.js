@@ -3,28 +3,28 @@
 
 const LAYERS = [
   {
-    name: 'HTML', does: 'has the question and the two buttons.', where: 'Lecture 6',
+    name: 'HTML', does: 'has the question and the two buttons', where: 'Lecture 6',
     code: '<button>Linux</button>',
-    note: "The font and the buttons are your browser's defaults, so they look slightly different in Chrome and Firefox.",
+    note: "The font and the buttons are your browser's defaults, so they look slightly different in Chrome and Firefox",
   },
   {
-    name: 'CSS', does: 'is why it stops looking like a website from 1995.', where: 'Lectures 6 and 7',
-    code: 'button { border: 2px solid green; }',
-    note: "We only added a stylesheet here, so the buttons still don't do anything when you click them.",
+    name: 'CSS', does: 'is why it stops looking like a website from 1995', where: 'Lectures 6 and 7',
+    code: "button { font-family: 'Comic Sans MS'; }",
+    note: "We only added a stylesheet here, so the buttons still don't do anything when you click them",
   },
   {
-    name: 'JavaScript', does: 'runs when you click a button. It changes the count on your screen without reloading the page.', where: 'Lectures 7 to 9',
-    code: "linux.onclick = () => vote = 'Linux';",
+    name: 'JavaScript', does: 'runs when you click a button. It changes the count on your screen without reloading the page', where: 'Lectures 7 to 9',
+    code: "button.onclick = () => vote = 'Linux';",
     note: "You get one vote, but you can change it. Your vote doesn't update the count for your friend though",
   },
   {
-    name: 'Python and SQL', does: 'run on the server, where Flask saves each vote to a database.', where: 'Lectures 2 to 5, 9 and 10',
+    name: 'Python and SQL', does: 'run on the server, where Flask saves each vote to a database', where: 'Lectures 2 to 5, 9 and 10',
     code: "INSERT INTO votes VALUES ('Linux');",
-    note: "Your friend can vote now too.",
+    note: "Your friend can vote now too",
   },
 ];
 const STYLED = 1, CLICKABLE = 2, SHARED = 3;
-const CHOICES = ['Windows', 'Linux'];
+const CHOICES = ['Windows', 'macOS'];
 
 const escape = s => s.replace(/</g, '&lt;');
 
@@ -34,8 +34,8 @@ const layer = (l, i) => `<li>
 
 const screen = (label, voter, step) => `<div class="screen" data-voter="${voter}"><p class="whose">${label}</p>
   <div class="poll ${step >= STYLED ? 'styled' : 'bare'}">
-    <h3>Windows or Linux?</h3>
-    <p>Pick a side.</p>
+    <h3>Windows or macOS?</h3>
+    <p>Pick a side</p>
     ${CHOICES.map((c, i) => `<button type="button" data-choice="${i}">${c}${
       step >= CLICKABLE ? ' <span></span>' : ''}</button>`).join(' ')}
   </div></div>`;
