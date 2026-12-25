@@ -3,22 +3,22 @@
 
 const LAYERS = [
   {
-    name: 'HTML', does: 'has the question and the two buttons', where: 'Lecture 6',
+    name: 'HTML', does: 'puts the words and buttons on the page', where: 'Lecture 6',
     code: '<button>Linux</button>',
     note: "The font and the buttons are your browser's defaults, so they look slightly different in Chrome and Firefox",
   },
   {
-    name: 'CSS', does: 'is why it stops looking like a website from 1995', where: 'Lectures 6 and 7',
+    name: 'CSS', does: 'decides how it all looks', where: 'Lectures 6 and 7',
     code: "button { font-family: 'Comic Sans MS'; }",
     note: "We only added a stylesheet here, so the buttons still don't do anything when you click them",
   },
   {
-    name: 'JavaScript', does: 'runs when you click a button. It changes the count on your screen without reloading the page', where: 'Lectures 7 to 9',
+    name: 'JavaScript', does: 'makes it respond to you', where: 'Lectures 7 to 9',
     code: "button.onclick = () => vote = 'Linux';",
     note: "You get one vote. Your vote doesn't update the count for your friend though",
   },
   {
-    name: 'Python and SQL', does: 'run on the server, where Flask saves each vote to a database', where: 'Lectures 2 to 5, 9 and 10',
+    name: 'Python and SQL', does: 'let everyone share it', where: 'Lectures 2 to 5, 9 and 10',
     code: "INSERT INTO votes VALUES ('Linux');",
     note: "Your friend can vote too now",
   },
